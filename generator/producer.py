@@ -8,7 +8,7 @@ from faker import Faker
 
 fake = Faker()
 
-# ── configuration ──────────────────────────────────────────────
+# Configurations
 KAFKA_BROKER = "localhost:9092"
 TOPICS = ["orders", "clicks", "returns"]
 
@@ -30,7 +30,7 @@ PRICE_RANGE = {
     "beauty":      (5, 120),
 }
 
-# ── kafka producer setup ────────────────────────────────────────
+# Kafka Setup for producer
 producer = KafkaProducer(
     bootstrap_servers=KAFKA_BROKER,
     value_serializer=lambda v: json.dumps(v).encode("utf-8"),
@@ -99,7 +99,7 @@ EVENT_GENERATORS = {
     "returns": (make_return, 0.10),   # 10% are returns
 }
 
-# ── main loop ───────────────────────────────────────────────────
+
 def run():
     topics  = list(EVENT_GENERATORS.keys())
     weights = [EVENT_GENERATORS[t][1] for t in topics]
@@ -122,11 +122,11 @@ def run():
               f"{event.get('category',''):<12}  "
               f"{event.get('product_name', event.get('reason',''))}")
 
-        # flush every 10 events so they land in Kafka immediately
+        # Flush every 10 events
         if count % 10 == 0:
             producer.flush()
 
-        # realistic pace: 1–3 events per second
+        # Pace of upto 1–3 events per second
         time.sleep(random.uniform(0.3, 1.0))
 
 if __name__ == "__main__":
