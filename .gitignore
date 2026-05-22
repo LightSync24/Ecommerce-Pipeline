@@ -1,0 +1,22 @@
+# Database files
+data/warehouse.duckdb
+data/marts.sqlite
+data/metabase.db/
+
+# Metabase plugins (large jar files)
+metabase-plugins/
+
+# dbt compiled files
+dbt_project/target/
+dbt_project/logs/
+
+# Python cache
+__pycache__/
+*.pyc
+*.pyo
+
+# Airflow
+airflow/dags/__pycache__/
+
+# Environment
+.env
